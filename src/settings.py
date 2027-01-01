@@ -13,7 +13,6 @@ DEFAULT_PAGES = [
     {"id": "openai", "name": "OpenAI", "base_url": "https://status.openai.com"},
     {"id": "stripe", "name": "Stripe", "base_url": "https://www.stripestatus.com"},
     {"id": "discord", "name": "Discord", "base_url": "https://discordstatus.com"},
-    {"id": "datadog", "name": "Datadog", "base_url": "https://status.datadoghq.com"},
     {"id": "dropbox", "name": "Dropbox", "base_url": "https://status.dropbox.com"},
     {"id": "zoom", "name": "Zoom", "base_url": "https://status.zoom.us"},
 ]

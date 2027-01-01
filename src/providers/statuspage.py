@@ -123,22 +123,25 @@ class StatusPageClient:
 
         fresh = self._fetch_all(now)
         with self._lock:
-            if fresh["meta"]["sources_ok"] == 0:
-                disk = self._read_disk()
-                if disk:
-                    self._memory = disk
-                    self._memory_at = now
-                    return self._view(disk, now, stale=True, from_disk=True)
-            else:
+            # At least one host answered: this is live data.
+            if fresh["meta"]["sources_ok"] > 0:
                 self._memory = fresh
                 self._memory_at = now
                 self._write_disk(fresh)
-            return self._view(
-                self._memory,
-                now,
-                stale=False,
-                from_disk=False,
-            )
+                return self._view(fresh, now, stale=False, from_disk=False)
+
+            # Every live fetch failed. Fall back to the last good copy, and say so.
+            if self._memory:
+                return self._view(self._memory, now, stale=True, from_disk=False)
+
+            disk = self._read_disk()
+            if disk:
+                self._memory = disk
+                self._memory_at = now
+            return self._view(disk, now, stale=True, from_disk=True)
+
+        # Nothing anywhere: return the empty, honest snapshot (failures listed) instead of crashing.
+        return self._view(fresh, now, stale=True, from_disk=False)
 
     def list_services(self, limit: int = 200) -> dict:
         snap = self.snapshot()

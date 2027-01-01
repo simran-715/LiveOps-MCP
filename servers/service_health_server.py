@@ -6,7 +6,7 @@ mcp = FastMCP("service-health")
 
 
 @mcp.tool()
-def list_services(limit: int = 200) -> dict:
+def list_services(limit: int = 20) -> dict:
     """List monitored platform components and their current public health status."""
     return get_provider().list_services(limit=limit)
 

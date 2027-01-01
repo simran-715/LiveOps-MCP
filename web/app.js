@@ -430,6 +430,11 @@ document.getElementById("ask-form").addEventListener("submit", async (e) => {
       body: JSON.stringify({ query: input.value }),
     });
     renderAskResult(data);
+  } catch (err) {
+    renderAskResult({
+      ok: false,
+      error: { code: "network_error", message: String(err) },
+    });
   } finally {
     btn.disabled = false;
     btn.textContent = "Run query";

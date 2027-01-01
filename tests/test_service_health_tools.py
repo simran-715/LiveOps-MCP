@@ -68,3 +68,19 @@ def test_get_active_incidents_filters(monkeypatch, tmp_path):
     empty = get_active_incidents("GitHub / Git Operations")
     assert empty["count"] == 0
     assert empty["incidents"] == []
+
+
+def test_all_hosts_down_without_cache_does_not_crash(tmp_path):
+    def broken(base_url, path):
+        raise RuntimeError("down")
+
+    client = statuspage.StatusPageClient(
+        pages=[{"id": "g", "name": "G", "base_url": "https://g.example.com"}],
+        ttl=60,
+        cache_path=tmp_path / "statuspage.json",
+        fetcher=broken,
+    )
+    snap = client.snapshot()
+    assert snap["meta"]["stale"] is True
+    assert snap["services"] == []
+    assert snap["meta"]["failures"]

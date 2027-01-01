@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Operations Console</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
+
 <body>
   <div class="shell">
     <aside class="sidebar">
@@ -39,7 +41,8 @@
       <header class="topbar">
         <div>
           <h1 id="view-title">Command center</h1>
-          <div class="topbar-sub" id="view-subtitle">Live status across GitHub, Cloudflare, OpenAI, Stripe, Discord, Datadog, Dropbox, and Zoom.</div>
+          <div class="topbar-sub" id="view-subtitle">Live status across GitHub, Cloudflare, OpenAI, Stripe, Discord,
+            Dropbox, and Zoom.</div>
         </div>
         <div class="topbar-right">
           <span class="pill pill-muted mono" id="cache-badge">cache —</span>
@@ -156,12 +159,9 @@
           </p>
           <div id="ask-key-notice" class="notice hidden"></div>
           <form id="ask-form" class="ask-form">
-            <input
-              id="ask-input"
-              type="text"
+            <input id="ask-input" type="text"
               placeholder="e.g. Are any monitored platforms degraded right now, and is there related maintenance?"
-              autocomplete="off"
-            />
+              autocomplete="off" />
             <button type="submit" class="btn-primary" id="ask-submit">Run query</button>
           </form>
         </div>
@@ -173,4 +173,5 @@
 
   <script src="/static/app.js"></script>
 </body>
+
 </html>

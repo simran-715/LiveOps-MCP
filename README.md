@@ -62,7 +62,7 @@ flowchart LR
 
 ## Live Sources (no API key required)
 
-GitHub, Cloudflare, OpenAI, Stripe, Discord, Datadog, Dropbox, and Zoom.
+GitHub, Cloudflare, OpenAI, Stripe, Discord, Dropbox, and Zoom.
 
 Endpoints polled per host:
 - `/api/v2/summary.json`

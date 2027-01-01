@@ -164,9 +164,19 @@ class OpsHandler(BaseHTTPRequestHandler):
         except json.JSONDecodeError:
             body = {}
         query = str(body.get("query") or "")
-        from src.host import ask_operations
+        try:
+            from src.host import ask_operations
 
-        result = asyncio.run(ask_operations(query))
+            result = asyncio.run(ask_operations(query))
+        except Exception as exc:
+            return self._send_json(
+                {
+                    "ok": False,
+                    "error": {"code": "server_error", "message": str(exc)},
+                    "user_query": query,
+                },
+                status=HTTPStatus.INTERNAL_SERVER_ERROR,
+            )
         if not result.get("ok"):
             code = (result.get("error") or {}).get("code")
             status_code = 503 if code == "missing_groq_key" else 400 if code == "empty_query" else 502
