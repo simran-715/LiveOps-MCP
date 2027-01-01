@@ -30,6 +30,13 @@ flowchart LR
 - **Natural-language queries (`src/host.py`)** run through the MCP host and the three STDIO servers (`service-health`, `support-ticket`, `change-management`).
 - **Shared provider (`src/providers/statuspage.py`)** fetches Statuspage v2 endpoints with a short timeout, one retry, 60-second in-memory cache, and last-good disk snapshot at `outputs/cache/statuspage.json`.
 
+## Tech Stack
+
+- **Backend & API**: Python 3.12+, FastAPI, Uvicorn (or built-in `http.server` via `src.web.server`), `httpx`, `python-dotenv`
+- **MCP & AI**: `fastmcp` (3 STDIO MCP servers), `mcp-use`, `langchain-groq` (Groq LLM)
+- **Frontend**: Vanilla HTML, CSS, and JavaScript (`web/`, no Node build step)
+- **Testing**: `pytest`, `pytest-asyncio`, recorded Statuspage v2 JSON fixtures
+
 ## How It Works
 
 1. **Data Ingestion & Caching (`src/providers/statuspage.py`)**
