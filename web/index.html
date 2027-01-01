@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Operations Console</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">OPS CONSOLE</div>
+          <div class="brand-sub">Public Statuspage v2</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="command">Command center</button>
+        <button class="nav-item" data-view="services">Services</button>
+        <button class="nav-item" data-view="incidents">Incidents &amp; tickets</button>
+        <button class="nav-item" data-view="changes">Changes</button>
+        <button class="nav-item" data-view="ask">Ask</button>
+      </nav>
+
+      <div class="sidebar-meta">
+        <div class="meta-label">Last refresh</div>
+        <div class="meta-value mono" id="last-refresh">—</div>
+        <div class="meta-label">Sources</div>
+        <div class="meta-value mono" id="sources-summary">—</div>
+        <button class="btn-secondary" id="refresh-btn">Refresh now</button>
+        <div class="auto-note">Auto-refresh every 60s</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">Command center</h1>
+          <div class="topbar-sub" id="view-subtitle">Live status across GitHub, Cloudflare, OpenAI, Stripe, Discord, Datadog, Dropbox, and Zoom.</div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill pill-muted mono" id="cache-badge">cache —</span>
+          <span class="pill pill-muted mono" id="groq-badge">Groq —</span>
+        </div>
+      </header>
+
+      <div id="banner" class="banner hidden"></div>
+
+      <!-- Command center -->
+      <section id="view-command" class="view active">
+        <div class="stats-grid" id="stats-grid"></div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Status mix</h2>
+            <span class="mono muted" id="status-mix-label"></span>
+          </div>
+          <div class="mix-bar" id="mix-bar"></div>
+          <div class="mix-legend" id="mix-legend"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Active incidents</h2>
+              <button class="link-btn" data-jump="incidents">View all →</button>
+            </div>
+            <div id="overview-incidents" class="list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Upcoming maintenance</h2>
+              <button class="link-btn" data-jump="changes">View timeline →</button>
+            </div>
+            <div id="overview-changes" class="list"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Monitored status pages</h2>
+            <span class="mono muted">No API key required</span>
+          </div>
+          <div id="sources-grid" class="sources-grid"></div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="view-services" class="view">
+        <div class="toolbar">
+          <select id="filter-platform" aria-label="Filter by platform">
+            <option value="all">All platforms</option>
+          </select>
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="UNHEALTHY">UNHEALTHY</option>
+            <option value="DEGRADED">DEGRADED</option>
+            <option value="MAINTENANCE">MAINTENANCE</option>
+            <option value="HEALTHY">HEALTHY</option>
+            <option value="UNKNOWN">UNKNOWN</option>
+          </select>
+          <span class="mono muted" id="services-count"></span>
+        </div>
+
+        <div class="split-layout">
+          <div id="services-grid" class="services-grid"></div>
+          <aside class="panel detail-pane" id="service-detail">
+            <div class="empty-state">Select a component to inspect its status details.</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Incidents & tickets -->
+      <section id="view-incidents" class="view">
+        <div class="toolbar">
+          <label class="checkbox-label">
+            <input type="checkbox" id="incidents-active-only" />
+            Active only
+          </label>
+          <span class="mono muted" id="incidents-count"></span>
+        </div>
+
+        <div class="split-layout">
+          <div id="incidents-list" class="list"></div>
+          <aside class="panel detail-pane" id="incident-detail">
+            <div class="empty-state">Select an incident to view its public update thread.</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Changes -->
+      <section id="view-changes" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Maintenance timeline</h2>
+            <span class="mono muted" id="changes-count"></span>
+          </div>
+          <div id="changes-timeline" class="timeline"></div>
+        </div>
+      </section>
+
+      <!-- Ask -->
+      <section id="view-ask" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Ask operations assistant</h2>
+            <span class="mono muted">MCP Host + Groq</span>
+          </div>
+          <p class="muted small">
+            Runs natural-language questions through <code>src/host.py</code> and the three STDIO MCP servers.
+            The live dashboard works without <code>GROQ_API_KEY</code>.
+          </p>
+          <div id="ask-key-notice" class="notice hidden"></div>
+          <form id="ask-form" class="ask-form">
+            <input
+              id="ask-input"
+              type="text"
+              placeholder="e.g. Are any monitored platforms degraded right now, and is there related maintenance?"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary" id="ask-submit">Run query</button>
+          </form>
+        </div>
+
+        <div id="ask-result" class="hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "github": {
+    "/api/v2/summary.json": {
+      "page": { "id": "kctbh9vrtdwd", "name": "GitHub", "url": "https://www.githubstatus.com" },
+      "components": [
+        { "id": "comp-actions", "name": "Actions", "status": "degraded_performance", "description": "Workflows", "updated_at": "2026-11-22T10:00:00Z", "group": false },
+        { "id": "comp-git", "name": "Git Operations", "status": "operational", "description": "Git push/pull", "updated_at": "2026-11-22T09:50:00Z", "group": false },
+        { "id": "comp-pages", "name": "Pages", "status": "major_outage", "description": "Static sites", "updated_at": "2026-11-22T10:05:00Z", "group": false }
+      ]
+    },
+    "/api/v2/incidents.json": {
+      "incidents": [
+        {
+          "id": "inc-gh-1",
+          "name": "Delayed Actions workflow runs",
+          "status": "investigating",
+          "impact": "major",
+          "started_at": "2026-11-22T09:45:00Z",
+          "created_at": "2026-11-22T09:45:00Z",
+          "updated_at": "2026-11-22T10:00:00Z",
+          "resolved_at": null,
+          "shortlink": "https://stspg.io/gh1",
+          "components": [{ "id": "comp-actions", "name": "Actions" }],
+          "incident_updates": [
+            { "id": "upd-2", "status": "investigating", "body": "Engineers are scaling runners.", "created_at": "2026-11-22T10:00:00Z" },
+            { "id": "upd-1", "status": "investigating", "body": "Investigating queue delays.", "created_at": "2026-11-22T09:45:00Z" }
+          ]
+        },
+        {
+          "id": "inc-gh-2",
+          "name": "Brief webhook latency",
+          "status": "resolved",
+          "impact": "minor",
+          "started_at": "2026-11-21T08:00:00Z",
+          "created_at": "2026-11-21T08:00:00Z",
+          "updated_at": "2026-11-21T08:30:00Z",
+          "resolved_at": "2026-11-21T08:30:00Z",
+          "shortlink": "https://stspg.io/gh2",
+          "components": [{ "id": "comp-git", "name": "Git Operations" }],
+          "incident_updates": [
+            { "id": "upd-3", "status": "resolved", "body": "Webhook delivery is back to normal.", "created_at": "2026-11-21T08:30:00Z" }
+          ]
+        }
+      ]
+    },
+    "/api/v2/scheduled-maintenances.json": {
+      "scheduled_maintenances": [
+        {
+          "id": "mnt-gh-1",
+          "name": "Scheduled runner cluster upgrade",
+          "status": "scheduled",
+          "impact": "maintenance",
+          "scheduled_for": "2026-11-23T02:00:00Z",
+          "scheduled_until": "2026-11-23T04:00:00Z",
+          "created_at": "2026-11-20T12:00:00Z",
+          "shortlink": "https://stspg.io/mnt1",
+          "components": [{ "id": "comp-actions", "name": "Actions" }],
+          "incident_updates": [
+            { "id": "upd-m1", "status": "scheduled", "body": "Brief queuing expected during rollout.", "created_at": "2026-11-20T12:00:00Z" }
+          ]
+        },
+        {
+          "id": "mnt-gh-2",
+          "name": "Completed database maintenance",
+          "status": "completed",
+          "impact": "none",
+          "scheduled_for": "2026-11-19T01:00:00Z",
+          "scheduled_until": "2026-11-19T02:00:00Z",
+          "created_at": "2026-11-18T10:00:00Z",
+          "shortlink": "https://stspg.io/mnt2",
+          "components": [{ "id": "comp-git", "name": "Git Operations" }],
+          "incident_updates": []
+        }
+      ]
+    }
+  }
+}
