@@ -32,7 +32,7 @@ flowchart LR
 
 ## Tech Stack
 
-- **Backend & API**: Python 3.12+, FastAPI, Uvicorn (or built-in `http.server` via `src.web.server`), `httpx`, `python-dotenv`
+- **Backend & API**: Python 3.12+, FastAPI, built-in `http.server` via `src.web.server`, `httpx`, `python-dotenv`
 - **MCP & AI**: `fastmcp` (3 STDIO MCP servers), `mcp-use`, `langchain-groq` (Groq LLM)
 - **Frontend**: Vanilla HTML, CSS, and JavaScript (`web/`, no Node build step)
 - **Testing**: `pytest`, `pytest-asyncio`, recorded Statuspage v2 JSON fixtures
